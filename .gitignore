@@ -1,0 +1,160 @@
+# ==================================
+# Node.js / Backend
+# ==================================
+
+# Dependency directories
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+build/
+dist/
+out/
+.next/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+.nyc_output/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env*
+
+# ==================================
+# React / Frontend
+# ==================================
+
+# Build outputs (if separate client folder)
+client/build/
+client/dist/
+client/node_modules/
+
+# If using create-react-app, they often have these:
+client/.env.local
+client/.env.development.local
+client/.env.test.local
+client/.env.production.local
+
+# ==================================
+# MongoDB
+# ==================================
+
+# Local database data (if using mongod with --dbpath)
+/data/
+/db/
+
+# ==================================
+# OS / Editor / IDE
+# ==================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# IntelliJ / WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ==================================
+# Miscellaneous
+# ==================================
+
+# Temporary folders
+tmp/
+temp/
+
+# Compiled files
+*.class
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Archive files (unless you want to track them)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ==================================
+# Project specific – adjust if needed
+# ==================================
+
+# If using PM2
+.pm2/
+
+# If using Docker (but you may want to track Dockerfile)
+docker-compose.override.yml
+.dockerignore
+
+# If using Terraform, etc.
+*.tfstate
+*.tfstate.*

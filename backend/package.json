@@ -1,0 +1,31 @@
+{
+    "name": "porsche",
+    "version": "1.0.0",
+    "description": "",
+    "license": "ISC",
+    "author": "barnOwl",
+    "type": "module",
+    "main": "server.js",
+    "scripts": {
+        "dev": "nodemon server.js"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cors": "^2.8.6",
+        "dotenv": "^17.4.2",
+        "express": "^5.2.1",
+        "express-validator": "^7.3.2",
+        "jsonwebtoken": "^9.0.3",
+        "mongoose": "^9.7.4",
+        "multer": "^2.2.0",
+        "node-cron": "^4.6.0",
+        "swagger-jsdoc": "^6.3.0",
+        "swagger-ui-express": "^5.0.1"
+    },
+    "devDependencies": {
+        "eslint": "^10.6.0",
+        "globals": "^17.7.0",
+        "morgan": "^1.11.0",
+        "nodemon": "^3.1.14"
+    }
+}
