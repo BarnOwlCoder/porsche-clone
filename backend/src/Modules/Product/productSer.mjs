@@ -2,7 +2,7 @@ import fs from "fs";
 
 import ApiService from "../../Service/apiService.mjs";
 import Product from "./productMd.mjs";
-import ProductVariant from "../Prodcut-Variant/productVariantMd.mjs";
+import ProductVariant from "../Product-Variant/productVariantMd.mjs";
 
 export const getProductsByModel = async (query) => {
     const feature = new ApiService(Product, query)

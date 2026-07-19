@@ -26,10 +26,12 @@ export const register = async (req, res, next) => {
         // hashing password
         const passHash = bcrypt.hashSync(userPass, 10);
         const user = await User.create({ email, password: passHash, firstName, lastName, salutation });
+
+        const plainUser = user.toObject();
         // todo - create cart
 
-        const { password, ...otherFields } = user;
-        return res.status(201).json(new ApiResponse.created(otherFields, "Register Successfully"));
+        const { password, ...otherFields } = plainUser;
+        return res.status(201).json(ApiResponse.created(otherFields, "Register Successfully"));
     } catch (err) {
         next(err);
     }
@@ -59,7 +61,7 @@ export const login = async (req, res, next) => {
         );
 
         const { password, _id, __v, ...otherFields } = user;
-        return res.status(200).json(new ApiResponse.ok({ token, user: otherFields }, "Login successfully."));
+        return res.status(200).json(ApiResponse.ok({ token, user: otherFields }, "Login successfully."));
     } catch (err) {
         next(err);
     }

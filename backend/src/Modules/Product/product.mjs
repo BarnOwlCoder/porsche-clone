@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { create, getAll, getOne, remove, update } from "./productCn.mjs";
 
-const productRouter = Router();
-productRouter.route("/").get(getAll).post(create);
-productRouter.route("/:id").get(getOne).patch(update).delete(remove);
+const modelRouter = Router();
+modelRouter.route("/").get(getAll).post(create);
+modelRouter.route("/:model").get(getOne).patch(update).delete(remove);
 
-export default productRouter
+export default modelRouter;
