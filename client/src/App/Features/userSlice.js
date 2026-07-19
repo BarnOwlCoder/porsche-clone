@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const userSlice = createSlice({
     name: "user",
     initialState: {
+        email: "",
         role: "user",
         firstName: "",
         lastName: "",
@@ -16,6 +17,8 @@ const userSlice = createSlice({
             state.firstName = action.payload.firstName || state.firstName;
             state.lastName = action.payload.lastName || state.lastName;
             state.wishlist = action.payload.wishlist || state.wishlist;
+            state.theme = action.payload.theme || state.theme;
+            state.status = action.payload.status || state.status;
         },
         setTheme: (state, action) => {
             state.theme = action.payload;
@@ -23,9 +26,6 @@ const userSlice = createSlice({
         setStatus: (state, action) => {
             state.status = action.payload;
         },
-        setToken : (state, action) => {
-            state.token = action.payload
-        }
     },
 });
 

@@ -1,56 +1,67 @@
 import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 
 import ApiService from "../../Service/apiService.mjs";
 import Product from "./productMd.mjs";
 import ProductVariant from "../Product-Variant/productVariantMd.mjs";
+// Import your Order model here to check for existing orders
+import Order from "../Order/orderMd.mjs";
+import AppError from "../../Utils/AppError.mjs";
+import { __dirname } from "../../../app";
+
+const IMAGE_DIR = path.join(__dirname, "Public", "Images");
 
 export const getProductsByModel = async (query) => {
+    // Removed the undefined { model } argument from find()
     const feature = new ApiService(Product, query)
-        .find({ model })
+        .find()
         .sort()
         .pagination()
         .select()
         .populate([{ path: "categoryId", select: "title" }])
         .lean();
-    const result = await feature.execute();
 
-    return result;
+    return await feature.execute();
 };
 
-export const getOneProduct = async (query) => {
-    const feature = new ApiService(Product, query)
-        .find({ model })
-        .sort()
-        .pagination()
-        .select()
+export const getOneProduct = async (id) => {
+    // getOne should query by ID (or slug) and return a single document
+    const product = await Product.findById(id)
         .populate([{ path: "categoryId", select: "title" }])
         .lean();
-    const result = await feature.execute();
 
-    return result;
+    return product;
 };
 
 export const createProduct = async (fields) => {
-    const product = await Product.create(fields);
-    return product;
+    return await Product.create(fields);
 };
 
 export const updateProduct = async (id, fields) => {
     const product = await Product.findById(id);
 
+    // Null check: Ensure product exists before iterating its properties
+    if (!product) return null;
+
     // update gallery
-    if (fields.gallery) {
+    if (fields.gallery && product.gallery) {
         for (let img of product.gallery) {
-            let match = req.body.gallery.find((item) => item == img);
+            // FIXED: Replaced 'req.body.gallery' with 'fields.gallery'
+            let match = fields.gallery.find((item) => item === img);
             if (!match) {
-                if (fs.existsSync(`${__dirname}/Public/Images/${img}`)) {
-                    fs.unlinkSync(`${__dirname}/Public/Images/${img}`);
+                const imgPath = path.join(IMAGE_DIR, img);
+                if (fs.existsSync(imgPath)) {
+                    fs.unlinkSync(imgPath);
                 }
             }
         }
     }
 
-    const newPr = await Product.findByIdAndUpdate(id, fields, { new: true, runValidators: true });
+    const newPr = await Product.findByIdAndUpdate(id, fields, {
+        new: true,
+        runValidators: true,
+    });
 
     return newPr;
 };
@@ -58,12 +69,24 @@ export const updateProduct = async (id, fields) => {
 export const removeProduct = async (id) => {
     const product = await Product.findById(id);
 
-    // todo - if user ordered the product don't allow to remove it
+    // Null check
+    if (!product) return null;
 
-    // remove gallery
-    for (let img of product.gallery) {
-        if (fs.existsSync(`${__dirname}/Public/Images/${img}`)) {
-            fs.unlinkSync(`${__dirname}/Public/Images/${img}`);
+    // TODO COMPLETED: Check if product exists in any orders
+    // Adjust the query based on how your Order schema stores product IDs
+    const isOrdered = await Order.exists({ "products.productId": id });
+    if (isOrdered) {
+        // You can throw an AppError here which the controller's catch block will handle
+        throw AppError.badRequest("Cannot remove product. It is linked to existing orders.");
+    }
+
+    // remove gallery safely
+    if (product.gallery) {
+        for (let img of product.gallery) {
+            const imgPath = path.join(IMAGE_DIR, img);
+            if (fs.existsSync(imgPath)) {
+                fs.unlinkSync(imgPath);
+            }
         }
     }
 

@@ -60,7 +60,9 @@ export const login = async (req, res, next) => {
             process.env.JWT_SECRET,
         );
 
-        const { password, _id, __v, ...otherFields } = user;
+        // const plainUser = user.toObject();
+
+        const { password, ...otherFields } = user;
         return res.status(200).json(ApiResponse.ok({ token, user: otherFields }, "Login successfully."));
     } catch (err) {
         next(err);

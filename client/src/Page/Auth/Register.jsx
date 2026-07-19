@@ -152,7 +152,7 @@ export default function Register() {
 
             return null;
         } catch (err) {
-            console.log("register user error :", err);
+            console.log("register user error :", err.response);
         }
     }
 
@@ -177,7 +177,7 @@ export default function Register() {
                 }}
             >
                 <label htmlFor="email">
-                    Email address <>*</>
+                    Email address <sup>*</sup>
                 </label>
                 <input
                     type="email"
@@ -196,7 +196,7 @@ export default function Register() {
                 {!emailValid && <span className="text-red-500 mb-3">{emailMsg}</span>}
 
                 <label htmlFor="salutation">
-                    Salutation <>*</>
+                    Salutation <sup>*</sup>
                 </label>
                 <select
                     name="salutation"
@@ -222,7 +222,7 @@ export default function Register() {
                 {!salutationValid && <span className="text-red-500 mb-3">{salutationMsg}</span>}
 
                 <label htmlFor="firstName">
-                    First name <>*</>
+                    First name <sup>*</sup>
                 </label>
                 <input
                     type="text"
@@ -240,7 +240,7 @@ export default function Register() {
                 />
                 {!firstNameValid && <span className="text-red-500 mb-3">{firstNameMsg}</span>}
                 <label htmlFor="lastName">
-                    Last name <>*</>
+                    Last name <sup>*</sup>
                 </label>
                 <input
                     type="text"
@@ -294,7 +294,7 @@ export default function Register() {
             <p className="my-4">Protect your Porsche ID with a secure password.</p>
             <form action="" className={`flex justify-center items-start flex-col`} onSubmit={(e) => handleSubmit(e)}>
                 <label htmlFor="firstName">
-                    Password <sub>*</sub>
+                    Password <sup>*</sup>
                 </label>
                 <input
                     type="password"

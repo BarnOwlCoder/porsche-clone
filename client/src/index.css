@@ -35,4 +35,7 @@
     .btn-fix {
         @apply w-full h-14 bg-black hover:bg-gray-500 rounded-2xl text-white transition-all duration-300 mt-4 cursor-pointer;
     }
+    .btn-gray-fix {
+        @apply w-full h-14 bg-gray-200 hover:bg-gray-100 rounded-2xl text-black transition-all duration-300 mt-4 cursor-pointer;
+    }
 }

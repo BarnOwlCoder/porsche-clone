@@ -1,4 +1,4 @@
-import bgAuth from "../public/assets/photos/porsche-auth.jpg" ;
+import bgAuth from "/assets/photos/porsche-auth2.jpg" ;
 
 
 export const bg_images = [bgAuth]
