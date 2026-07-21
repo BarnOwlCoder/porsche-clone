@@ -4,6 +4,12 @@ class AppError extends Error {
 
         this.statusCode = statusCode;
         this.error = error;
+
+        // 1. Flag this as a predicted, operational error
+        this.isOperational = true;
+
+        // 2. Clean up the stack trace for easier debugging in development
+        Error.captureStackTrace(this, this.constructor);
     }
 
     static notFound(message = "Not Found Page", error = null) {
@@ -27,7 +33,10 @@ class AppError extends Error {
     }
 
     static internal(message = "Internal Server Error", error = null) {
-        return new AppError(message, 500, error);
+        // Internal errors usually aren't operational, but keeping it for consistency
+        const err = new AppError(message, 500, error);
+        err.isOperational = false;
+        return err;
     }
 }
 

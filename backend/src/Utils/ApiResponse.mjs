@@ -1,5 +1,5 @@
 class ApiResponse {
-    static ok(data, message = "success", success = true) {
+    static called(data, message = "success", success = true) {
         return {
             success,
             message,

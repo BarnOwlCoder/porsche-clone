@@ -7,7 +7,7 @@ import path from "path";
 import authRouter from "./src/Modules/Auth/auth.js";
 import errorHandler from "./src/Middleware/errorHandler.mjs";
 import userRouter from "./src/Modules/User/user.mjs";
-import modelRouter from "./src/Modules/Product/product.mjs";
+import modelRouter from "./src/Modules/Product/car.mjs";
 const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -29,12 +29,12 @@ app.use("/api/user", userRouter);
 app.use("/api/model", modelRouter);
 
 // ------------------------------------------- error handler
-app.use(errorHandler);
 app.use((req, res) => {
     res.status(404).json({
         success: false,
         message: "Not Found Page!",
     });
 });
+app.use(errorHandler);
 
 export default app;

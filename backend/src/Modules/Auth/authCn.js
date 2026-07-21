@@ -16,12 +16,10 @@ export const register = async (req, res, next) => {
         // user exist
         const userExist = await User.findOne({ email }).lean();
         if (userExist) {
-            throw AppError.conflict("This email already exist.");
+            throw AppError.conflict("This email already exists.");
         }
 
-        // validation password
-        const passReg = new RegExp(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#()_\-+=])[A-Za-z\d@$!%*?&^#()_\-+=]{8,}$/);
-        if (!passReg.test(userPass)) throw AppError.badRequest("Invalid Password");
+        // NO MORE REGEX CHECK HERE! The validator already handled it.
 
         // hashing password
         const passHash = bcrypt.hashSync(userPass, 10);
@@ -63,7 +61,7 @@ export const login = async (req, res, next) => {
         // const plainUser = user.toObject();
 
         const { password, ...otherFields } = user;
-        return res.status(200).json(ApiResponse.ok({ token, user: otherFields }, "Login successfully."));
+        return res.status(200).json(ApiResponse.called({ token, user: otherFields }, "Login successfully."));
     } catch (err) {
         next(err);
     }
