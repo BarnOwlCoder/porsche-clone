@@ -26,6 +26,7 @@ const carModelSchema = new mongoose.Schema(
             ],
             default: [],
         },
+
         description: {
             type: String,
             default: "",
@@ -56,6 +57,16 @@ const carModelSchema = new mongoose.Schema(
         timestamps: true,
     },
 );
+
+carSchema.pre("save", function (next) {
+    if (this.isModified("model")) {
+        this.slug = this.model
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]/g, "-");
+    }
+    next();
+});
 
 const Car = mongoose.model("CarModel", carModelSchema);
 export default Car;

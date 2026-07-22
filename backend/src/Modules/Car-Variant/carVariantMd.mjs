@@ -87,6 +87,15 @@ const carVariantSchema = new mongoose.Schema(
 
 carVariantSchema.index({ model: 1, slug: 1 }, { unique: true });
 
+carVariantSchema.pre("save", function (next) {
+    if (this.isModified("name")) {
+        this.slug = this.name
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]/g, "-");
+    }
+    next();
+});
 const CarVariant = mongoose.model("CarVariant", carVariantSchema);
 
-export default CarVariant
+export default CarVariant;
