@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { create, getAll, getOne, remove, update } from "./carCn.mjs";
-import { validateCreateCar, validateUpdateCar, validateIdParam, validateRequest } from "./carVl.mjs";
+import { validateCreateCar, validateUpdateCar, validateIdParam, validateRequest } from "./carVal.mjs";
 
 const modelRouter = Router();
 

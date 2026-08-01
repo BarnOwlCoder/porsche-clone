@@ -8,9 +8,16 @@ import CarVariant from "./carVariantMd.mjs";
 import path from "path";
 import { __dirname } from "../../../app";
 
+// get all car variant
 export const getAll = async (req, res, next) => {
     try {
-        const features = new ApiService(CarVariant, req.query).find().sort().select().pagination().populate("model").lean();
+        const features = new ApiService(CarVariant, req.query)
+            .find()
+            .sort()
+            .select()
+            .pagination()
+            .populate("model")
+            .lean();
         const result = await features.execute();
 
         if (result.data.length == 0) throw AppError.notFound("Variants not found");
@@ -20,6 +27,7 @@ export const getAll = async (req, res, next) => {
     }
 };
 
+// get one car variant
 export const getOne = async (req, res, next) => {
     try {
         const modelVariant = await CarVariant.findById(req.params.id).populate("model");
@@ -31,19 +39,25 @@ export const getOne = async (req, res, next) => {
     }
 };
 
+// create car variant
 export const create = async (req, res, next) => {
     try {
         const modelId = req.query.modelId;
 
         // 1. Create the database record
         const variant = await CarVariant.create({ ...req.body, model: modelId });
-        const car = await Car.findByIdAndUpdate(variant.model, { $addToSet: { variantId: variant._id } });
+        const car = await Car.findByIdAndUpdate(
+            variant.model,
+            { $addToSet: { variantId: variant._id } },
+            { new: true, runValidators: true },
+        );
         return res.status(201).json(ApiResponse.created(variant, "Variant created successfully."));
     } catch (err) {
         next(err);
     }
 };
 
+// update car variant
 export const update = async (req, res, next) => {
     try {
         const { order, model, ...otherFields } = req.body;
@@ -87,6 +101,7 @@ export const update = async (req, res, next) => {
     }
 };
 
+// remove car variant
 export const remove = async (req, res, next) => {
     const { slug } = req.query;
     try {
@@ -94,7 +109,7 @@ export const remove = async (req, res, next) => {
         if (!carVariant) throw AppError.notFound("Variant not found.");
 
         const safeSlug = path.basename(slug || "default-name");
-        const dirPath = path.join(__dirname, "Public", "Assets", safeSlug, "variant");
+        const dirPath = path.join(__dirname, "Public", "assets", safeSlug, "variant");
 
         const removePromises = carVariant.images.map(async (img) => {
             const safeImg = path.basename(img);

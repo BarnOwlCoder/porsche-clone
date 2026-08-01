@@ -1,75 +1,70 @@
+import mongoose from "mongoose";
+
 class ApiService {
     constructor(model, query) {
         this.model = model;
-        this.collection = null;
-        this.isSingle = false; // <-- Flag to track if we are fetching one item
+        this.collection;
 
-        this.filter = query.filter || {};
-        this.sortBy = query.sort || "-createdAt";
-        this.page = Number(query.page) || 1;
-        this.limit = Number(query.limit) || 10;
-        this.selectFields = query.select || "";
-    }
-
-    // Require the ID to be passed in, and use Mongoose's actual findById
-    findById(id) {
-        this.collection = this.model.findById(id);
-        this.isSingle = true;
-        return this;
+        this.query = query;
     }
 
     find() {
-        this.collection = this.model.find(this.filter);
+        const { filter = {} } = this.query;
+        this.collection = this.model.find(filter);
+
         return this;
     }
 
     sort() {
-        if (!this.collection) return this;
-        this.collection = this.collection.sort(this.sortBy);
+        const { sortBy = "-createdAt" } = this.query;
+        this.collection = this.collection.sort(sortBy);
+
         return this;
     }
 
     pagination() {
-        // Skip pagination if we are only fetching a single document by ID
-        if (this.isSingle) return this;
+        const { page = 1, limit = 10 } = this.query;
+        const skip = (page - 1) * limit;
 
-        const skip = (this.page - 1) * this.limit;
-        this.collection = this.collection.skip(skip).limit(this.limit);
+        this.collection = this.collection.skip(skip);
+
         return this;
     }
 
-    select() {
-        if (!this.selectFields) return this;
-        const selectedBy = this.selectFields.replaceAll(",", " ");
-        this.collection = this.collection.select(selectedBy);
+    select(key = "") {
+        if (!key.length) return this;
+
+        const { select = "" } = this.query;
+        selectField = select.replaceAll(",", " ");
+
+        if (select.length > 0) {
+            this.collection = this.collection.select(selectField);
+        } else {
+            this.collection.select(key);
+        }
+
         return this;
     }
 
-    populate(pop) {
-        if (!pop) return this;
-        this.collection = this.collection.populate(pop);
-        return this;
-    }
+    populate(value) {
+        if (!value) return this;
 
-    lean() {
-        this.collection = this.collection.lean();
+        this.collection = this.collection.populate(value);
         return this;
     }
 
     async execute() {
-        // If fetching by ID, just execute the query without counting documents
-        if (this.isSingle) {
-            const data = await this.collection.exec();
-            return { data };
-        }
-
-        // If fetching a list, execute both the query and the count
-        const [data, total] = await Promise.all([this.collection.exec(), this.model.countDocuments(this.filter)]);
+        const [data, total] = Promise.all([this.collection.execute(), this.model.countDocuments(this.filters)]);
+        const totalPages = Math.ceil(total / this.limit);
 
         return {
             total,
-            page: this.page,
+            count: data.length,
+            page: this.query.page,
             limit: this.limit,
+            totalPages,
+            hasNextPage: this.query.page < totalPages,
+            hasPrevPage: this.query.page > 1,
             data,
         };
     }

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const carModelSchema = new mongoose.Schema(
+const carSchema = new mongoose.Schema(
     {
         model: {
             type: String,
@@ -68,5 +68,5 @@ carSchema.pre("save", function (next) {
     next();
 });
 
-const Car = mongoose.model("CarModel", carModelSchema);
+const Car = mongoose.model("Car", carSchema);
 export default Car;

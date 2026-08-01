@@ -4,19 +4,17 @@ import { body, param, query, validationResult } from "express-validator";
 export const validateRequest = (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-        return res.status(400).json({ 
-            status: "fail", 
-            message: "Validation failed", 
-            errors: errors.array() 
+        return res.status(400).json({
+            status: "fail",
+            message: "Validation failed",
+            errors: errors.array(),
         });
     }
     next();
 };
 
 // Validator for getting a single variant
-export const getOneValidator = [
-    param("id").isMongoId().withMessage("Valid variant ID is required."),
-];
+export const getOneValidator = [param("id").isMongoId().withMessage("Valid variant ID is required.")];
 
 // Validator for creating a variant
 export const createValidator = [
@@ -41,7 +39,7 @@ export const createValidator = [
 export const updateValidator = [
     param("id").isMongoId().withMessage("Valid variant ID is required."),
     query("slug").optional().isString().withMessage("Slug query parameter should be a string."),
-    
+
     // All body fields are optional on update, but must be valid if provided
     body("name").optional().trim().notEmpty().withMessage("Name cannot be empty."),
     body("slug").optional().trim().notEmpty().toLowerCase(),
@@ -62,5 +60,5 @@ export const updateValidator = [
 // Validator for removing a variant
 export const removeValidator = [
     param("id").isMongoId().withMessage("Valid variant ID is required."),
-    query("slug").optional().isString().withMessage("Slug query parameter is required to remove image assets.")
+    query("slug").optional().isString().withMessage("Slug query parameter is required to remove image assets."),
 ];

@@ -4,7 +4,7 @@ const carVariantSchema = new mongoose.Schema(
     {
         model: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: "CarModel",
+            ref: "Car",
             required: true,
         },
 

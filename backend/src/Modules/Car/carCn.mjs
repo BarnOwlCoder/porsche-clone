@@ -4,9 +4,9 @@ import ApiService from "../../Service/apiService.mjs";
 import ApiResponse from "../../Utils/ApiResponse.mjs";
 import AppError from "../../Utils/AppError.mjs";
 import Car from "./carMd.mjs";
-import { __dirname } from "../../../app";
-import path from "path";
+import { __dirname } from "../../../app.js";
 
+// get all cars
 export const getAll = async (req, res, next) => {
     try {
         const features = new ApiService(Car, req.query).find().sort().select().pagination().populate("variantId").lean();
@@ -19,13 +19,14 @@ export const getAll = async (req, res, next) => {
     }
 };
 
+// get one car by id
 export const getOne = async (req, res, next) => {
     try {
-        // Ensure ApiService is correctly grabbing req.params.id if it's meant to find by ID
+        //* Ensure ApiService is correctly grabbing req.params.id if it's meant to find by ID
         const model = new ApiService(Car, req.query).findById(req.params.id).sort().select().pagination().populate("variantId").lean();
         const result = await model.execute();
 
-        // Fixed the length check
+        //* Fixed the length check
         if (!result || !result.data) throw AppError.notFound("Model not found.");
 
         return res.status(200).json(ApiResponse.called(result));
@@ -34,6 +35,7 @@ export const getOne = async (req, res, next) => {
     }
 };
 
+// create a new car
 export const create = async (req, res, next) => {
     try {
         const { slug } = req.body;
@@ -45,6 +47,7 @@ export const create = async (req, res, next) => {
     }
 };
 
+// update an existing car
 export const update = async (req, res, next) => {
     try {
         const { slug, isActive, order, ...otherFields } = req.body;
@@ -92,6 +95,7 @@ export const update = async (req, res, next) => {
     }
 };
 
+// delete a car
 export const remove = async (req, res, next) => {
     try {
         const model = await Car.findById(req.params.id);
@@ -120,33 +124,3 @@ export const remove = async (req, res, next) => {
         next(err);
     }
 };
-
-// export const getAllByModel = async (req, res, next) => {
-//     try {
-//         // 1. Grab the parent model's ID from the URL parameters
-//         const { modelId } = req.params;
-
-//         // 2. Safely inject that ID into the query filter
-//         // This ensures we only fetch items related to this specific model
-//         req.query.filter = {
-//             ...req.query.filter,
-//             model: modelId, // Make sure 'model' matches the exact field name in your schema
-//         };
-
-//         // 3. Pass the target Mongoose model and the updated query to ApiService
-//         // (Replace 'TargetModel' below with whatever model you are actually querying, e.g., Car, Part, etc.)
-//         const features = new ApiService(TargetModel, req.query)
-//             .find()
-//             .sort()
-//             .select()
-//             .pagination()
-//             .populate() // Add specific fields here if needed, like .populate('model')
-//             .lean();
-
-//         const result = await features.execute();
-
-//         return res.status(200).json(ApiResponse.called(result));
-//     } catch (err) {
-//         next(err);
-//     }
-// };
